@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IBM MQ Monitor</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div><h1>IBM MQ Monitor</h1><p id="last">Loading…</p></div><button onclick="load()">Refresh</button></header>
+<main>
+<section class="cards" id="cards"></section>
+<section><h2>Active alerts</h2><div id="alerts"></div></section>
+<section><h2>Queue managers</h2><div id="qmgrs"></div></section>
+<section><h2>Intercommunication</h2><div id="links"></div></section>
+<section><h2>Queues</h2><input id="qfilter" placeholder="Filter queues…" oninput="renderQueues()"><div id="queues"></div></section>
+<section><h2>Channels</h2><input id="cfilter" placeholder="Filter channels…" oninput="renderChannels()"><div id="channels"></div></section>
+</main><script src="/app.js"></script></body></html>

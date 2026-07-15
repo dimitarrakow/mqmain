@@ -1,0 +1,1 @@
+Copy the official Windows x64 sqlite3.exe into this directory.

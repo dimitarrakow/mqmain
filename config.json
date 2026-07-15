@@ -1,0 +1,68 @@
+{
+  "General": {
+    "InstallPath": "C:\\MQMonitor",
+    "PollSeconds": 60,
+    "HistoryRetentionDays": 90,
+    "ExcludeSystemQueues": true,
+    "WebBindAddress": "http://+:8088/",
+    "WebRefreshSeconds": 30,
+    "ApiKey": ""
+  },
+  "Thresholds": {
+    "QueueWarningPercent": 70,
+    "QueueCriticalPercent": 85,
+    "QueueFullPercent": 95,
+    "NoConsumerAlert": true,
+    "NoConsumerMinimumDepth": 10,
+    "GrowingIntervals": 3,
+    "ChannelRetryGraceMinutes": 2,
+    "StaleDataMinutes": 5
+  },
+  "Email": {
+    "Enabled": false,
+    "SmtpServer": "smtp.ad.example.bg",
+    "Port": 25,
+    "UseSsl": false,
+    "From": "mqmonitor@example.bg",
+    "To": ["mqadmins@example.bg"],
+    "SubjectPrefix": "[IBM MQ Monitor]",
+    "AlertRepeatMinutes": 60,
+    "SendRecovery": true
+  },
+  "QueueManagers": [
+    {
+      "Name": "QM1",
+      "Enabled": true,
+      "MQBin": "C:\\Program Files\\IBM\\MQ\\bin64",
+      "Server": "localhost",
+      "ListenerPorts": [1414],
+      "IncludeQueues": ["*"],
+      "ExcludeQueues": ["SYSTEM.*", "AMQ.*"],
+      "CriticalQueues": ["QM2", "APP.CRITICAL.*"]
+    },
+    {
+      "Name": "QM2",
+      "Enabled": false,
+      "MQBin": "C:\\Program Files\\IBM\\MQ\\bin64",
+      "Server": "localhost",
+      "ListenerPorts": [1415],
+      "IncludeQueues": ["*"],
+      "ExcludeQueues": ["SYSTEM.*", "AMQ.*"],
+      "CriticalQueues": []
+    }
+  ],
+  "Links": [
+    {
+      "Name": "QM1 to QM2",
+      "LocalQueueManager": "QM1",
+      "RemoteQueueManager": "QM2",
+      "SenderChannel": "QM1.QM2",
+      "ReceiverChannel": "QM1.QM2",
+      "TransmissionQueue": "QM2",
+      "Mode": "OnDemand",
+      "RemoteHost": "mq2.example.bg",
+      "RemotePort": 1414,
+      "Enabled": false
+    }
+  ]
+}
